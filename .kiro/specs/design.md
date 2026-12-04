@@ -1,7 +1,7 @@
 # Design Document: Deadline Guardian AI
 
 **Version:** 1.0  
-**Last Updated:** 2025-06-01  
+**First recorded:** 2026-12-03
 **Status:** Final
 
 ---

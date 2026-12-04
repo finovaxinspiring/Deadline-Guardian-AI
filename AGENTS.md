@@ -2,7 +2,7 @@
 
 **Project:** Deadline Guardian AI  
 **Framework Version:** 1.0  
-**Established:** 2025-06-01
+**First recorded:** 2026-12-04
 
 ---
 

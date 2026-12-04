@@ -244,6 +244,6 @@ The `.kiro/steering/project.md` file was active throughout. It enforced:
 
 ## How to Verify Kiro's Role
 
-1. The session ID `sess_6228c842-4e96-474a-a1fd-b4a6ef1d62c5` is recorded in the Kiro CLI session history
-2. The original Kiro session created the specifications before application source
-3. The Phase 4 Git baseline is `e66ad05`. The later recovery record identifies the draft files and subsequent work.
+1. The Kiro CLI session record for `sess_6228c842-4e96-474a-a1fd-b4a6ef1d62c5` records creation at 20:25 IST on 3 December 2026 (14:55 UTC).
+2. The local filesystem records the requirements, design, and task files at 20:28, 20:29, and 20:32 IST that evening. `src/App.tsx` follows at 20:42 IST.
+3. The first Git checkpoint, `063f600`, was recorded at 21:42 IST on 4 December 2026. The Phase 4 baseline is `e66ad05`. The recovery record identifies Kiro's draft and Codex's subsequent work.

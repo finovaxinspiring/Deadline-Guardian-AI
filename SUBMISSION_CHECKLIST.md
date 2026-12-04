@@ -24,7 +24,7 @@
 | No real Gmail/email access | ✅ | Parsing is text-only, no OAuth, no credentials |
 | Release content review | ✅ | Checked source and Git history for common credential patterns and unintended files, and verified the static artifact inventory |
 | Public repository, live app, and public YouTube demo | Pending | Owner publication and recording are required |
-| New-project eligibility | Owner verification | Historical documentation shows 2025 dates. The official rules require the work to be built within the submission period. |
+| Creation timeline | Verified locally | Kiro session metadata and original file timestamps date the build to 3 December 2026. [Creation evidence](./KIRO_USAGE.md#how-to-verify-kiros-role) |
 
 ---
 
