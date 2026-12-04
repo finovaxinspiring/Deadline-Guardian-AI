@@ -2,7 +2,7 @@
 
 **Project:** Deadline Guardian AI  
 **Category:** Costume Contest  
-**Verified:** 2026-12-04 (Phase 4B local recovery)
+**Verified:** 2026-12-05 (Phase 5 local release)
 
 ---
 
@@ -22,8 +22,9 @@
 | Development attribution | ✅ | Historical [Kiro usage](./KIRO_USAGE.md) and [Codex recovery](./CODEX_RECOVERY.md) |
 | No fabricated results | ✅ | All test/build output recorded from actual runs |
 | No real Gmail/email access | ✅ | Parsing is text-only, no OAuth, no credentials |
-| No credential storage | ✅ | LocalStorage only, no secrets anywhere |
-| No deployment without approval | ✅ | App not deployed; `dist/` built locally only |
+| Release content review | ✅ | Checked source and Git history for common credential patterns and unintended files, and verified the static artifact inventory |
+| Public repository, live app, and public YouTube demo | Pending | Owner publication and recording are required |
+| New-project eligibility | Owner verification | Historical documentation shows 2025 dates. The official rules require the work to be built within the submission period. |
 
 ---
 
@@ -48,8 +49,9 @@
 |-------|--------|--------|
 | TypeScript strict mode | ✅ | `tsc --noEmit` — 0 errors |
 | All tests pass | ✅ | 95/95, 8 files |
-| Production build | ✅ | Vite 4.5.14, 56 modules, 231.52 kB JS and 26.98 kB CSS |
-| Production browser smoke test | ✅ | Headless Edge verified scan, deduplication, import, and persistence after reload |
+| Production build | ✅ | Locally built with a Pages project base path. Verified JS, CSS, and favicon URLs against the files in `dist/`. |
+| Production browser smoke test | ✅ | Phase 4B Headless Edge verified scan, deduplication, import, and persistence after reload |
+| GitHub-hosted workflow | Pending | Manual deployment workflow prepared locally |
 | Production vulnerabilities | ✅ | `npm audit --omit=dev` — **0 vulnerabilities** |
 | Dev vulnerabilities | ⚠️ | 9 findings (all dev-only), documented in README.md |
 | LocalStorage persistence | ✅ | Versioned save/load, corruption handling, export |
@@ -69,13 +71,15 @@
 | `.kiro/steering/project.md` | ✅ |
 | `src/` | ✅ |
 | `tests/` — 8 test suites | ✅ |
-| `dist/` — built app | ✅ |
+| `dist/` — local build, excluded from Git | ✅ |
 | `package-lock.json` (lockfileVersion 3) | ✅ |
 | `README.md` | ✅ |
 | `LICENSE` (MIT) | ✅ |
 | `KIRO_USAGE.md` | ✅ |
 | `CODEX_RECOVERY.md` | ✅ |
 | `SUBMISSION_CHECKLIST.md` | ✅ |
+| `SUBMISSION.md`, `DEMO_SCRIPT.md`, and fictional email batch | ✅ |
+| `.github/workflows/pages.yml` | ✅ |
 
 ---
 
@@ -112,14 +116,8 @@ npx vite preview --host 127.0.0.1 --port 4173
 
 ## 🚀 To Submit
 
-**Do not deploy before organiser approval.**
-
-When approved:
-```bash
-npm run build
-# Deploy dist/ folder to static host (Vercel, Netlify, GitHub Pages)
-```
+Confirm eligibility, the approved publishing destination, and the required public links before filing the entry. [Submission and publication steps](./SUBMISSION.md) · [Official rules](https://kiroween.devpost.com/rules)
 
 ---
 
-*Historical Kiro results remain in KIRO_USAGE.md. Phase 4B verification is recorded in CODEX_RECOVERY.md.*
+*Phase 4B verification and historical Kiro results are recorded in CODEX_RECOVERY.md and KIRO_USAGE.md.*

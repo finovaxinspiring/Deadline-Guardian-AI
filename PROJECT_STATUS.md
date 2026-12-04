@@ -1,10 +1,11 @@
 # PROJECT_STATUS.md
 
-- **Last updated** 2026-12-04
-- **Current phase** Phase 4B — Email Autopilot complete locally
-- **Branch** `feature/phase-4b-autopilot`
+- **Last updated** 2026-12-05
+- **Current phase** Phase 5 — Competition release prepared locally
+- **Branch** `release/competition`
 - **Kiro baseline** `e66ad05`
-- **Phase 4B checkpoint** `feat(autopilot): complete Phase 4B email recovery`
+- **Phase 4B checkpoint** `ee5c9c9`
+- **Release checkpoint** `chore(release): prepare Kiroween competition submission`
 
 ---
 
@@ -56,12 +57,14 @@
 - `npm audit --omit=dev` reported 0 vulnerabilities.
 - See [CODEX_RECOVERY.md](./CODEX_RECOVERY.md) for attribution, browser verification, and parser limits.
 
-## Unfinished Work
+## Phase 5 Verification and Handoff
 
-### Deferred Phase 5 polish
-- [ ] Print/export summary (optional)
-- [x] README and submission checklist updated for Phase 4B
-- [ ] Git tag v1.0.0
+- 95/95 tests passed across eight files. Application and test TypeScript checks passed. The Vite production build passed with the project Pages base path.
+- Verified the compiled JavaScript, CSS, and favicon paths in the five-file Pages artifact. The artifact includes the MIT license. The production dependency audit reported zero vulnerabilities.
+- Verified the fictional batch with a separate scanner check. The first scan selected two of four results. The rescan found three duplicates and selected zero.
+- Root `.kiro` contains three specs and seven steering files. The root MIT license and both attribution records are present.
+- The Pages workflow is ready for manual dispatch from the default branch of the approved GitHub repository. GitHub-hosted execution is pending.
+- Owner tasks include confirming eligibility and repository destination, approving publication, recording the required public YouTube video, and submitting verified URLs. Historical records contain 2025 dates, while the earliest Git commit is dated December 2026. [Submission handoff](./SUBMISSION.md)
 
 ---
 
@@ -91,4 +94,4 @@ tailwindcss@3.4.19   typescript@5.8.3
 - PowerShell: use `;` not `&&`; no ternary `?:` in `Write-Host`
 - Rollup 4 native `.node` blocked → Vite 4 only
 - Kiro CLI cannot bind ports → user starts dev/preview server manually
-- Next action: review the local checklist and prepare competition materials for authorized submission.
+- Next action: verify eligibility and authorize the publication steps before the competition deadline.

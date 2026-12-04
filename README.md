@@ -1,5 +1,13 @@
 # 🎃 Deadline Guardian AI
 
+## Try it as a judge
+
+Use Node.js 24 and npm. From the repository root, run `npm ci` and `npm run dev`, then open the loopback URL printed by Vite. The app opens with example opportunities. Use a fresh browser profile or private window for a repeatable demo.
+
+Open **Autopilot**, choose **Launch Autopilot**, and upload the fictional email batch. Select **Scan for Opportunities**. Expect four results, three deadlines, one likely duplicate, and two rows selected for import. Import those rows, then use **View Dashboard** to check their **From email** badges. The full walkthrough also covers the incomplete row and saved-record deduplication. [Fictional email batch](./demo/autopilot-batch.txt) · [Demo script](./DEMO_SCRIPT.md)
+
+For a production preview, run `npm run build` followed by `npm run preview -- --host 127.0.0.1`. The competition release and owner publication steps are recorded in the submission handoff. [Submission handoff](./SUBMISSION.md)
+
 > *"Don't let your opportunities vanish into the night."*
 
 A Halloween-themed opportunity and deadline management application built for **Kiroween 2026 — Costume Contest**.
@@ -28,23 +36,19 @@ Track jobs, internships, hackathons, and competitions. Import from pasted email 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 18+ 
-- npm 9+
+- Node.js 24 with npm
 
 ### Installation
 
 ```bash
-# Clone or open the workspace
-cd deadline-guardian-ai
-
-# Install dependencies
-npm install
+# From the repository root
+npm ci
 
 # Start development server
 npm run dev
 ```
 
-Then open [http://localhost:5173](http://localhost:5173).
+Open the loopback URL printed by Vite.
 
 ### Available Scripts
 
@@ -167,8 +171,8 @@ npm test
 - **No backend:** All data stays in your browser's localStorage
 - **No credentials:** No login, no account, no OAuth
 - **Email privacy:** Processing occurs in the browser. Saved opportunities may include a short email excerpt in their description.
-- **No external API calls:** All logic runs locally
-- **No deployment:** Per competition rules, this app is not publicly deployed
+- **Browser-side processing:** Imported text stays in the browser. The page can request its display fonts from Google Fonts.
+- **Release status:** Local release prepared. A live demo URL is pending owner-approved publication.
 
 ### Known Development Dependency Vulnerabilities
 
