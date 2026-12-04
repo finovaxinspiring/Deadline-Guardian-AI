@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-haunt-bg text-ghost-white font-body;
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-haunt-bg;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-haunt-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-haunt-borderLight;
+  }
+
+  /* Focus styles */
+  :focus-visible {
+    outline: 2px solid theme('colors.spook.orange');
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Halloween card base */
+  .halloween-card {
+    @apply bg-haunt-card border border-haunt-border rounded-xl;
+  }
+
+  /* Text gradient for headings */
+  .text-gradient-halloween {
+    background: linear-gradient(135deg, #ff6600, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+  /* Line clamp utilities */
+  .line-clamp-1 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+  .line-clamp-2 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .line-clamp-4 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; }
+}
