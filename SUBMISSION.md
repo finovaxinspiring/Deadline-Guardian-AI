@@ -17,7 +17,9 @@ Kiro CLI created the original specifications, steering, and application and star
 - [Setup and judging instructions](./README.md#try-it-as-a-judge)
 - [Demo script](./DEMO_SCRIPT.md) and [fictional email batch](./demo/autopilot-batch.txt)
 - [Submission readiness checklist](./SUBMISSION_CHECKLIST.md)
-- **Public GitHub repository, live demo URL, and public YouTube URL** Pending owner publication and recording. Use the actual URLs once verified.
+- [Public GitHub repository](https://github.com/finovaxinspiring/Deadline-Guardian-AI)
+- [Live demo](https://finovaxinspiring.github.io/Deadline-Guardian-AI/)
+- **Public YouTube URL** Pending recording.
 
 ## Owner publication steps
 
@@ -28,4 +30,4 @@ Kiro CLI created the original specifications, steering, and application and star
 4. Open the URL from the successful run in a fresh browser. Verify the app shell and favicon, complete the fictional Autopilot demo, and reload to verify persistence.
 5. Record the working app using the demo script and upload the video publicly to YouTube. Keep it under three minutes and use material you have permission to show. Open Kiroween on Devpost, choose **Costume Contest**, and enter the description plus the verified public GitHub, app, and YouTube links. Check their access from a signed-out browser, submit before the deadline, and retain the confirmation. [Official Devpost entry page](https://kiroween.devpost.com/)
 
-The owner authorized GitHub repository publication and Pages deployment. The competition entry also requires a public YouTube recording and a Devpost submission.
+GitHub publication and the first four steps are complete. The competition entry also requires a public YouTube recording and a Devpost submission. [Verified GitHub Actions run](https://github.com/finovaxinspiring/Deadline-Guardian-AI/actions/runs/47410792870)

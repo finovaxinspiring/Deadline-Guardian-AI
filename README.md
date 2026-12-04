@@ -2,6 +2,8 @@
 
 ## Try it as a judge
 
+The public build is available on GitHub Pages. [Launch Deadline Guardian AI](https://finovaxinspiring.github.io/Deadline-Guardian-AI/)
+
 Use Node.js 24 and npm. From the repository root, run `npm ci` and `npm run dev`, then open the loopback URL printed by Vite. The app opens with example opportunities. Use a fresh browser profile or private window for a repeatable demo.
 
 Open **Autopilot**, choose **Launch Autopilot**, and upload the fictional email batch. Select **Scan for Opportunities**. Expect four results, three deadlines, one likely duplicate, and two rows selected for import. Import those rows, then use **View Dashboard** to check their **From email** badges. The full walkthrough also covers the incomplete row and saved-record deduplication. [Fictional email batch](./demo/autopilot-batch.txt) · [Demo script](./DEMO_SCRIPT.md)
@@ -172,7 +174,7 @@ npm test
 - **No credentials:** No login, no account, no OAuth
 - **Email privacy:** Processing occurs in the browser. Saved opportunities may include a short email excerpt in their description.
 - **Browser-side processing:** Imported text stays in the browser. The page can request its display fonts from Google Fonts.
-- **Release status:** Local release prepared. A live demo URL is pending owner-approved publication.
+- **Hosting:** The public build is served by GitHub Pages. [Live site](https://finovaxinspiring.github.io/Deadline-Guardian-AI/)
 
 ### Known Development Dependency Vulnerabilities
 

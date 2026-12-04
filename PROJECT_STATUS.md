@@ -1,11 +1,11 @@
 # PROJECT_STATUS.md
 
 - **Last updated** 2026-12-05
-- **Current phase** Phase 5 — Competition release prepared locally
-- **Branch** `release/competition`
+- **Current phase** Phase 6 — Published on GitHub and GitHub Pages
+- **Branch** Local `release/competition` · Published to `main`
 - **Kiro baseline** `e66ad05`
 - **Phase 4B checkpoint** `ee5c9c9`
-- **Release checkpoint** `chore(release): prepare Kiroween competition submission`
+- **Release checkpoint** `7b07ce7` · Publication source `9c1fdea` followed by verification documentation
 
 ---
 
@@ -57,14 +57,19 @@
 - `npm audit --omit=dev` reported 0 vulnerabilities.
 - See [CODEX_RECOVERY.md](./CODEX_RECOVERY.md) for attribution, browser verification, and parser limits.
 
-## Phase 5 Verification and Handoff
+## Phase 5 Verification
 
 - 95/95 tests passed across eight files. Application and test TypeScript checks passed. The Vite production build passed with the project Pages base path.
 - Verified the compiled JavaScript, CSS, and favicon paths in the five-file Pages artifact. The artifact includes the MIT license. The production dependency audit reported zero vulnerabilities.
 - Verified the fictional batch with a separate scanner check. The first scan selected two of four results. The rescan found three duplicates and selected zero.
 - Root `.kiro` contains three specs and seven steering files. The root MIT license and both attribution records are present.
-- The Pages workflow is ready for manual dispatch from the default branch of the approved GitHub repository. GitHub-hosted execution is pending.
-- Owner tasks include confirming eligibility and repository destination, approving publication, recording the required public YouTube video, and submitting verified URLs. Historical records contain 2025 dates, while the earliest Git commit is dated December 2026. [Submission handoff](./SUBMISSION.md)
+
+## Phase 6 Publication
+
+- Kiro session metadata records creation at 20:25 IST on 3 December 2026. The original file timestamps place the specifications before the application source. [Kiro usage record](./KIRO_USAGE.md#how-to-verify-kiros-role)
+- Credential-pattern and file inclusion checks passed on the release index, history, and build. The local suite passed 95/95 and the production audit reported zero vulnerabilities. GitHub Actions passed tests, built the project base path, and deployed over HTTPS. [Verified deployment run](https://github.com/finovaxinspiring/Deadline-Guardian-AI/actions/runs/47410792870)
+- Edge verified the public Dashboard, opportunity creation, editing, status changes and deletion, search and filtering, Calendar, Analytics, Autopilot bulk and individual import, duplicate exclusion, JSON export, and persistence after reload. The public HTML, JavaScript, CSS, favicon, and MIT license returned HTTP 200. [Public site](https://finovaxinspiring.github.io/Deadline-Guardian-AI/)
+- Competition recording and entry remain separate owner tasks. [Submission handoff](./SUBMISSION.md)
 
 ---
 
@@ -94,4 +99,4 @@ tailwindcss@3.4.19   typescript@5.8.3
 - PowerShell: use `;` not `&&`; no ternary `?:` in `Write-Host`
 - Rollup 4 native `.node` blocked → Vite 4 only
 - Kiro CLI cannot bind ports → user starts dev/preview server manually
-- Next action: verify eligibility and authorize the publication steps before the competition deadline.
+- Next action for a competition entry: record the public YouTube demo and use the verified links in Devpost.

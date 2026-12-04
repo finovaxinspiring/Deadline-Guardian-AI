@@ -2,7 +2,7 @@
 
 **Project:** Deadline Guardian AI  
 **Category:** Costume Contest  
-**Verified:** 2026-12-05 (Phase 5 local release)
+**Verified:** 2026-12-05 (Phase 6 publication)
 
 ---
 
@@ -23,7 +23,8 @@
 | No fabricated results | ✅ | All test/build output recorded from actual runs |
 | No real Gmail/email access | ✅ | Parsing is text-only, no OAuth, no credentials |
 | Release content review | ✅ | Checked source and Git history for common credential patterns and unintended files, and verified the static artifact inventory |
-| Public repository, live app, and public YouTube demo | Pending | Owner publication and recording are required |
+| Public repository and working app | ✅ | [GitHub](https://github.com/finovaxinspiring/Deadline-Guardian-AI) · [Live site](https://finovaxinspiring.github.io/Deadline-Guardian-AI/) |
+| Public YouTube demo | Pending | Recording and publication |
 | Creation timeline | Verified locally | Kiro session metadata and original file timestamps date the build to 3 December 2026. [Creation evidence](./KIRO_USAGE.md#how-to-verify-kiros-role) |
 
 ---
@@ -50,8 +51,8 @@
 | TypeScript strict mode | ✅ | `tsc --noEmit` — 0 errors |
 | All tests pass | ✅ | 95/95, 8 files |
 | Production build | ✅ | Locally built with a Pages project base path. Verified JS, CSS, and favicon URLs against the files in `dist/`. |
-| Production browser smoke test | ✅ | Phase 4B Headless Edge verified scan, deduplication, import, and persistence after reload |
-| GitHub-hosted workflow | Pending | Manual deployment workflow prepared locally |
+| Production browser smoke test | ✅ | Edge verified public Dashboard, CRUD and status changes, search and filtering, Analytics, Calendar, Autopilot, JSON export, and reload persistence |
+| GitHub-hosted workflow | ✅ | [GitHub Actions build and deployment](https://github.com/finovaxinspiring/Deadline-Guardian-AI/actions/runs/47410792870) |
 | Production vulnerabilities | ✅ | `npm audit --omit=dev` — **0 vulnerabilities** |
 | Dev vulnerabilities | ⚠️ | 9 findings (all dev-only), documented in README.md |
 | LocalStorage persistence | ✅ | Versioned save/load, corruption handling, export |
@@ -116,7 +117,7 @@ npx vite preview --host 127.0.0.1 --port 4173
 
 ## 🚀 To Submit
 
-Confirm eligibility, the approved publishing destination, and the required public links before filing the entry. [Submission and publication steps](./SUBMISSION.md) · [Official rules](https://kiroween.devpost.com/rules)
+Use the verified public repository and app links and supply the required YouTube recording before filing the entry. [Submission handoff](./SUBMISSION.md) · [Official rules](https://kiroween.devpost.com/rules)
 
 ---
 
