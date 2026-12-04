@@ -28,6 +28,11 @@ const DAY_NAMES: Record<string, number> = {
   saturday: 6, sat: 6,
 };
 
+function calendarDate(year: number, month: number, day: number): Date | null {
+  const date = new Date(year, month, day, 23, 59, 0);
+  return date.getMonth() === month && date.getDate() === day ? date : null;
+}
+
 /** Return the next occurrence of a weekday from `from`. */
 function nextWeekday(dayIndex: number, from: Date): Date {
   const d = new Date(from);
@@ -47,9 +52,8 @@ export function extractDates(text: string, now: Date = new Date()): Date[] {
     const month = MONTH_MAP[m[1]];
     const day = parseInt(m[2], 10);
     const year = parseInt(m[3], 10);
-    if (month !== undefined && day >= 1 && day <= 31) {
-      dates.push(new Date(year, month, day, 23, 59, 0));
-    }
+    const date = calendarDate(year, month, day);
+    if (date) dates.push(date);
   }
 
   // Pattern 2: MM/DD/YYYY or M/D/YYYY
@@ -58,16 +62,15 @@ export function extractDates(text: string, now: Date = new Date()): Date[] {
     const month = parseInt(m[1], 10) - 1;
     const day = parseInt(m[2], 10);
     const year = parseInt(m[3], 10);
-    if (month >= 0 && month <= 11 && day >= 1 && day <= 31) {
-      dates.push(new Date(year, month, day, 23, 59, 0));
-    }
+    const date = calendarDate(year, month, day);
+    if (date) dates.push(date);
   }
 
   // Pattern 3: YYYY-MM-DD (ISO)
   const isoPattern = /\b(\d{4})-(\d{2})-(\d{2})\b/g;
   for (const m of text.matchAll(isoPattern)) {
-    const d = new Date(`${m[0]}T23:59:00`);
-    if (!isNaN(d.getTime())) dates.push(d);
+    const date = calendarDate(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    if (date) dates.push(date);
   }
 
   // Pattern 4: DD-Mon-YYYY "15-Dec-2024"
@@ -76,8 +79,22 @@ export function extractDates(text: string, now: Date = new Date()): Date[] {
     const day = parseInt(m[1], 10);
     const month = MONTH_MAP[m[2]];
     const year = parseInt(m[3], 10);
-    if (month !== undefined && day >= 1 && day <= 31) {
-      dates.push(new Date(year, month, day, 23, 59, 0));
+    const date = calendarDate(year, month, day);
+    if (date) dates.push(date);
+  }
+
+  // Month and day without a year, when the email explicitly gives a deadline.
+  const monthWithoutYear = /\b(?:by|before|due(?:\s+on)?|closes(?:\s+on)?|deadline(?:\s+is|:)?)\s+([a-z]{3,9})\s+(\d{1,2})(?:st|nd|rd|th)?\b(?!,?\s*\d{4}\b)/gi;
+  for (const match of lower.matchAll(monthWithoutYear)) {
+    const month = MONTH_MAP[match[1]];
+    if (month === undefined) continue;
+    const day = Number(match[2]);
+    const currentYear = now.getFullYear();
+    const date = calendarDate(currentYear, month, day);
+    if (date && date.getTime() >= now.getTime()) dates.push(date);
+    else {
+      const nextYear = calendarDate(currentYear + 1, month, day);
+      if (nextYear) dates.push(nextYear);
     }
   }
 
@@ -128,7 +145,8 @@ export function extractDates(text: string, now: Date = new Date()): Date[] {
  *  Sorts the input so callers don't need to pre-sort. */
 export function pickBestDate(dates: Date[], now: Date = new Date()): Date | null {
   if (dates.length === 0) return null;
-  const sorted = [...dates].sort((a, b) => a.getTime() - b.getTime());
+  const sorted = dates.filter(date => Number.isFinite(date.getTime())).sort((a, b) => a.getTime() - b.getTime());
+  if (sorted.length === 0) return null;
   const future = sorted.filter(d => d.getTime() > now.getTime());
   if (future.length > 0) return future[0];
   // All past — return the most recent (last in ascending sort)

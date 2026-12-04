@@ -1,8 +1,10 @@
 # PROJECT_STATUS.md
 
-**Last Updated:** 2025-06-01  
-**Current Phase:** Phase 4 Pro — In Progress  
-**Baseline:** 67/67 tests passing, build clean
+- **Last updated** 2026-12-04
+- **Current phase** Phase 4B — Email Autopilot complete locally
+- **Branch** `feature/phase-4b-autopilot`
+- **Kiro baseline** `e66ad05`
+- **Phase 4B checkpoint** `feat(autopilot): complete Phase 4B email recovery`
 
 ---
 
@@ -46,12 +48,19 @@
 
 ---
 
-## In Progress 🔄
+## Phase 4B Verification
 
-### Phase 5 — Competition Polish
+- Bulk email scan, confidence review, duplicate exclusion, batch import, individual editing, and source badge.
+- `npm test` passed 95/95 across 8 files, including the existing 79 and 16 new regression cases.
+- Application and test TypeScript checks passed. The production build transformed 56 modules, with 231.52 kB JS and 26.98 kB CSS.
+- `npm audit --omit=dev` reported 0 vulnerabilities.
+- See [CODEX_RECOVERY.md](./CODEX_RECOVERY.md) for attribution, browser verification, and parser limits.
+
+## Unfinished Work
+
+### Deferred Phase 5 polish
 - [ ] Print/export summary (optional)
-- [ ] Final README update
-- [ ] SUBMISSION_CHECKLIST.md final pass
+- [x] README and submission checklist updated for Phase 4B
 - [ ] Git tag v1.0.0
 
 ---
@@ -62,7 +71,6 @@
 |----|---------|------------|--------|
 | B1 | Rollup 4 `.node` binary blocked by Windows AppControl | Pinned Vite 4 + Rollup 3 | Resolved |
 | B2 | `npx vite preview` blocked in Kiro CLI (port-binding) | User runs manually | Accepted |
-| B3 | No git repo initialized yet | Initialize now | Pending |
 | B4 | 9 dev-only CVEs (tinypool, vitest 3) | Documented; fix requires Vite 6 which triggers B1 | Accepted |
 
 ---
@@ -83,4 +91,4 @@ tailwindcss@3.4.19   typescript@5.8.3
 - PowerShell: use `;` not `&&`; no ternary `?:` in `Write-Host`
 - Rollup 4 native `.node` blocked → Vite 4 only
 - Kiro CLI cannot bind ports → user starts dev/preview server manually
-- `dist/` builds to: 1× HTML, 1× JS (~192 kB), 1× CSS (~24 kB), 1× SVG
+- Next action: review the local checklist and prepare competition materials for authorized submission.

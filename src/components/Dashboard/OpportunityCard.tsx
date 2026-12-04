@@ -58,6 +58,9 @@ export const OpportunityCard: React.FC<OpportunityCardProps> = ({
 
       {/* Top badges row */}
       <div className="flex flex-wrap items-center gap-2 mb-3">
+        {opportunity.source === 'email' && (
+          <span className="text-xs px-2 py-0.5 rounded-full border border-haunt-border text-ghost-muted">From email</span>
+        )}
         {/* Priority */}
         <span
           className={`text-xs font-semibold px-2 py-0.5 rounded-full border ${priorityMeta.color} ${priorityMeta.bgColor} ${priorityMeta.borderColor}`}

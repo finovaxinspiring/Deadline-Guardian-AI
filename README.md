@@ -13,7 +13,7 @@ Track jobs, internships, hackathons, and competitions. Import from pasted email 
 | Feature | Description |
 |---------|-------------|
 | 📊 **Opportunity Dashboard** | Responsive grid with live countdown timers |
-| 📧 **Email Import** | Paste email text; auto-extract dates, org, and action items |
+| ⚡ **Email Autopilot** | Scan pasted emails or a plain-text file, review confidence and duplicates, then import selected opportunities |
 | 🧙 **Intelligent Parsing** | Regex-based date and keyword extraction (no external AI APIs) |
 | 🎃 **Priority Classification** | Auto-calculated: Critical ≤3d · High ≤7d · Medium ≤14d · Low |
 | 💼 **Multi-Type Tracking** | Jobs, internships, hackathons, competitions, scholarships, fellowships |
@@ -69,12 +69,13 @@ npm run typecheck    # TypeScript type check only
 4. Click **💾 Add Opportunity**
 
 ### Importing from Email
-1. Copy any email about a job, hackathon, or scholarship
-2. Click **📧 Import Email**
-3. Paste the email text into the textarea
-4. Click **🧙 Parse Email** — fields auto-fill from the content
-5. Click **✅ Import and Edit** to review in the form
-6. Save to add to your dashboard
+1. Open **Autopilot** and choose **Launch Autopilot**, or press **E**.
+2. Paste one or more emails, choose synthetic samples, or upload a plain-text `.txt` or `.eml` file. Keep each email's headers or forwarded-message separator.
+3. Select **Scan for Opportunities** and review extracted fields, confidence, deadlines, and actions. Likely duplicates in the paste or on the dashboard are excluded.
+4. Import the selected rows together. Use the row's edit button to fill missing required fields before saving it individually.
+5. Choose **View Dashboard** to see the imported cards marked **From email**.
+
+Each scan supports up to 100 messages and 250,000 characters. Files may be up to 250 KB. For multipart, encoded, or HTML-only messages, paste the readable body. Parsing and duplicate detection use local heuristics, so review extracted fields before saving.
 
 ### Managing Opportunities
 - **Quick Status Update:** Use the dropdown on each card
@@ -165,7 +166,7 @@ npm test
 
 - **No backend:** All data stays in your browser's localStorage
 - **No credentials:** No login, no account, no OAuth
-- **No real email access:** Email parsing works on pasted text only
+- **Email privacy:** Processing occurs in the browser. Saved opportunities may include a short email excerpt in their description.
 - **No external API calls:** All logic runs locally
 - **No deployment:** Per competition rules, this app is not publicly deployed
 
@@ -192,16 +193,16 @@ npm test
 
 ## 🎃 Kiroween 2026 — Competition Context
 
-This project was built for the **Kiroween 2026 Costume Contest** using **Kiro IDE**. 
+This project was built for the **Kiroween 2026 Costume Contest** using Kiro CLI, with a Codex-assisted Phase 4B recovery.
 
-Kiro's spec-driven development workflow was used throughout:
+Kiro's spec-driven development workflow established the project:
 
 1. Specifications created first in `.kiro/specs/`
 2. Incremental implementation guided by `tasks.md`
 3. Steering file enforces code conventions
-4. Kiro generated and reviewed code at each phase
+4. Kiro implemented the original application and started Autopilot
 
-See [`KIRO_USAGE.md`](./KIRO_USAGE.md) for the full breakdown of Kiro's role in this project.
+See [`KIRO_USAGE.md`](./KIRO_USAGE.md) for the historical Kiro record and [`CODEX_RECOVERY.md`](./CODEX_RECOVERY.md) for the Phase 4B handoff.
 
 ---
 

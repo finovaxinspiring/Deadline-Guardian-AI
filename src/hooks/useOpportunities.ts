@@ -4,9 +4,12 @@ import { loadOpportunities, saveOpportunities, generateId } from '@/utils/localS
 import { generateDemoData } from '@/utils/demoDataGenerator';
 import { calculatePriority } from '@/utils/priorityCalculator';
 
+type OpportunityInput = Omit<Opportunity, 'id' | 'createdAt' | 'updatedAt'>;
+
 export interface UseOpportunitiesReturn {
   opportunities: Opportunity[];
-  addOpportunity: (opp: Omit<Opportunity, 'id' | 'createdAt' | 'updatedAt'>) => Opportunity;
+  addOpportunity: (opp: OpportunityInput) => Opportunity;
+  addOpportunities: (items: OpportunityInput[]) => Opportunity[];
   updateOpportunity: (id: string, updates: Partial<Opportunity>) => void;
   deleteOpportunity: (id: string) => void;
   loadDemoData: () => void;
@@ -50,21 +53,23 @@ export function useOpportunities(): UseOpportunitiesReturn {
     }
   }, [opportunities, initialized]);
 
-  const addOpportunity = useCallback(
-    (partial: Omit<Opportunity, 'id' | 'createdAt' | 'updatedAt'>): Opportunity => {
-      const now = new Date().toISOString();
-      const opp: Opportunity = {
+  const addOpportunities = useCallback((items: OpportunityInput[]): Opportunity[] => {
+    if (items.length === 0) return [];
+    const now = new Date();
+    const timestamp = now.toISOString();
+    const added = items.map(partial => ({
         ...partial,
         id: generateId(),
-        createdAt: now,
-        updatedAt: now,
-        priority: partial.isPriorityManual ? partial.priority : calculatePriority(partial.deadline),
-      };
-      setOpportunities(prev => [opp, ...prev]);
-      return opp;
-    },
-    [],
-  );
+        createdAt: timestamp,
+        updatedAt: timestamp,
+        priority: partial.isPriorityManual ? partial.priority : calculatePriority(partial.deadline, now),
+    }));
+    setOpportunities(prev => [...added, ...prev]);
+    return added;
+  }, []);
+
+  const addOpportunity = useCallback((item: OpportunityInput): Opportunity =>
+    addOpportunities([item])[0], [addOpportunities]);
 
   const updateOpportunity = useCallback((id: string, updates: Partial<Opportunity>) => {
     setOpportunities(prev =>
@@ -102,6 +107,7 @@ export function useOpportunities(): UseOpportunitiesReturn {
   return {
     opportunities,
     addOpportunity,
+    addOpportunities,
     updateOpportunity,
     deleteOpportunity,
     loadDemoData,

@@ -5,7 +5,7 @@
 
 ---
 
-## Phase 4 Pro — Premium Command Center (CURRENT)
+## Phase 4 Pro — Premium Command Center (Complete)
 
 ### 4.1 App Navigation Shell
 - Tabbed navigation: Dashboard | Analytics | Calendar
@@ -26,10 +26,10 @@
 - Navigate prev/next month
 - Today highlighted
 
-### 4.4 Email Autopilot Enhancements
-- Parse confidence indicator (which fields were auto-detected)
-- Sample emails library (5 realistic templates to try)
-- Clear "parsed from email" provenance badge on imported cards
+### 4.4 Email Autopilot Enhancements (Phase 4B)
+- Bulk paste and plain-text file input, confidence and action review, duplicate exclusion, and selective import
+- Five synthetic samples and a **From email** badge on imported cards
+- See [CODEX_RECOVERY.md](./CODEX_RECOVERY.md) for verification
 
 ### 4.5 Command Center Header
 - Global stats bar: total / critical / submitted / accepted counts

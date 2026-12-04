@@ -5,9 +5,9 @@ import { CommandCenter } from '@/components/CommandCenter/CommandCenter';
 import { useOpportunities } from '@/hooks/useOpportunities';
 import { Priority, ApplicationStatus } from '@/types';
 
-// Thin wrapper that extracts stats for the Header from the same source of truth
-const AppInner: React.FC = () => {
-  const { opportunities } = useOpportunities();
+export const App: React.FC = () => {
+  const opportunityStore = useOpportunities();
+  const { opportunities } = opportunityStore;
 
   const stats = {
     total: opportunities.length,
@@ -19,16 +19,10 @@ const AppInner: React.FC = () => {
   return (
     <div className="min-h-screen bg-haunt-bg text-ghost-white flex flex-col font-body">
       <Header stats={stats} />
-      <CommandCenter />
+      <CommandCenter opportunityStore={opportunityStore} />
       <Footer />
     </div>
   );
 };
-
-// NOTE: useOpportunities loads from localStorage — it must live here so Header and
-// CommandCenter share the same instance. CommandCenter has its own call, which is
-// fine because React deduplicates localStorage reads via the initialized guard.
-// For a larger app this would move to context, but hooks suffice at this scale.
-export const App: React.FC = () => <AppInner />;
 
 export default App;

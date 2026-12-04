@@ -7,7 +7,7 @@ import { Button } from '@/components/common/Button';
 interface OpportunityFormModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSave: (data: Omit<Opportunity, 'id' | 'createdAt' | 'updatedAt'>) => void;
+  onSave: (data: Omit<Opportunity, 'id' | 'createdAt' | 'updatedAt'>) => void | string;
   initial?: Opportunity | ParsedOpportunity | null;
   mode: 'create' | 'edit' | 'import';
 }
@@ -39,6 +39,7 @@ export const OpportunityFormModal: React.FC<OpportunityFormModalProps> = ({
   const [form, setForm] = useState<FormData>(EMPTY_FORM);
   const [newAction, setNewAction] = useState('');
   const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({});
+  const [saveError, setSaveError] = useState('');
 
   // Populate form when modal opens
   useEffect(() => {
@@ -69,6 +70,7 @@ export const OpportunityFormModal: React.FC<OpportunityFormModalProps> = ({
     }
     setErrors({});
     setNewAction('');
+    setSaveError('');
   }, [isOpen, initial]);
 
   const set = <K extends keyof FormData>(key: K, value: FormData[K]) => {
@@ -76,12 +78,12 @@ export const OpportunityFormModal: React.FC<OpportunityFormModalProps> = ({
       const updated = { ...prev, [key]: value };
       // Auto-recalculate priority on deadline change
       if (key === 'deadline' && !updated.isPriorityManual && value) {
-        const isoDeadline = new Date(value as string).toISOString();
-        updated.priority = calculatePriority(isoDeadline);
+        updated.priority = calculatePriority(updated.deadline);
       }
       return updated;
     });
     setErrors(prev => ({ ...prev, [key]: undefined }));
+    setSaveError('');
   };
 
   const validate = (): boolean => {
@@ -89,6 +91,7 @@ export const OpportunityFormModal: React.FC<OpportunityFormModalProps> = ({
     if (!form.title.trim()) e.title = 'Title is required';
     if (!form.organization.trim()) e.organization = 'Organization is required';
     if (!form.deadline) e.deadline = 'Deadline is required';
+    else if (!Number.isFinite(Date.parse(form.deadline))) e.deadline = 'Enter a valid deadline';
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -96,7 +99,7 @@ export const OpportunityFormModal: React.FC<OpportunityFormModalProps> = ({
   const handleSave = () => {
     if (!validate()) return;
     const isoDeadline = new Date(form.deadline).toISOString();
-    onSave({
+    const error = onSave({
       title: form.title.trim(),
       organization: form.organization.trim(),
       deadline: isoDeadline,
@@ -110,7 +113,8 @@ export const OpportunityFormModal: React.FC<OpportunityFormModalProps> = ({
       contactEmail: form.contactEmail?.trim() || undefined,
       notes: form.notes?.trim() || undefined,
     });
-    onClose();
+    if (error) setSaveError(error);
+    else onClose();
   };
 
   const addAction = () => {
@@ -140,6 +144,7 @@ export const OpportunityFormModal: React.FC<OpportunityFormModalProps> = ({
       size="lg"
     >
       <div className="space-y-5">
+        {saveError && <p role="alert" className="text-sm text-blood">{saveError}</p>}
         {mode === 'import' && (
           <div className="bg-spook-orange/10 border border-spook-orange/30 rounded-lg p-3 text-xs text-ghost-muted">
             🧙 Auto-parsed from email. Review and edit before saving.
@@ -147,8 +152,9 @@ export const OpportunityFormModal: React.FC<OpportunityFormModalProps> = ({
         )}
 
         {/* Title */}
-        <FormField label="Title *" error={errors.title}>
+        <FormField label="Title *" inputId="opportunity-title" error={errors.title}>
           <input
+            id="opportunity-title"
             type="text"
             value={form.title}
             onChange={e => set('title', e.target.value)}
@@ -158,8 +164,9 @@ export const OpportunityFormModal: React.FC<OpportunityFormModalProps> = ({
         </FormField>
 
         {/* Organization */}
-        <FormField label="Organization *" error={errors.organization}>
+        <FormField label="Organization *" inputId="opportunity-organization" error={errors.organization}>
           <input
+            id="opportunity-organization"
             type="text"
             value={form.organization}
             onChange={e => set('organization', e.target.value)}
@@ -169,8 +176,9 @@ export const OpportunityFormModal: React.FC<OpportunityFormModalProps> = ({
         </FormField>
 
         {/* Deadline */}
-        <FormField label="Deadline *" error={errors.deadline}>
+        <FormField label="Deadline *" inputId="opportunity-deadline" error={errors.deadline}>
           <input
+            id="opportunity-deadline"
             type="datetime-local"
             value={form.deadline}
             onChange={e => set('deadline', e.target.value)}
@@ -324,9 +332,11 @@ export const OpportunityFormModal: React.FC<OpportunityFormModalProps> = ({
 };
 
 // Reusable form field wrapper
-const FormField: React.FC<{ label: string; error?: string; children: React.ReactNode }> = ({ label, error, children }) => (
+const FormField: React.FC<{ label: string; inputId?: string; error?: string; children: React.ReactNode }> = ({
+  label, inputId, error, children,
+}) => (
   <div>
-    <label className="block text-xs font-semibold text-ghost-muted uppercase tracking-wider mb-1.5">
+    <label htmlFor={inputId} className="block text-xs font-semibold text-ghost-muted uppercase tracking-wider mb-1.5">
       {label}
     </label>
     {children}

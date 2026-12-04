@@ -45,6 +45,7 @@ export interface Opportunity {
   updatedAt: string; // ISO 8601
   isPriorityManual: boolean;
   isDemo?: boolean;
+  source?: 'email';
 }
 
 // Storage schema
@@ -73,6 +74,44 @@ export interface FilterState {
 
 // Parsed email result
 export type ParsedOpportunity = Partial<Omit<Opportunity, 'id' | 'createdAt' | 'updatedAt'>>;
+
+// Parse confidence — which fields were auto-detected and how reliably
+export interface FieldConfidence {
+  detected: boolean;
+  score: number;   // 0-100
+  source: string;  // e.g. "Subject: header", "body date pattern", "From: header"
+}
+
+export interface ParseConfidence {
+  overall: number;        // 0-100 weighted average
+  title: FieldConfidence;
+  organization: FieldConfidence;
+  deadline: FieldConfidence;
+  type: FieldConfidence;
+  actions: FieldConfidence;
+}
+
+// Single result from the Autopilot bulk scanner
+export interface AutopilotResult {
+  id: string;             // temp ID for UI state
+  parsed: ParsedOpportunity;
+  confidence: ParseConfidence;
+  isDuplicate: boolean;
+  duplicateOf?: string;   // id of a saved opportunity or another result
+  rawText: string;        // original segment
+  selected: boolean;      // user wants to import this one
+}
+
+// Autopilot scan summary statistics
+export interface AutopilotScanStats {
+  totalSegments: number;
+  parsed: number;
+  unsupported: number;
+  duplicates: number;
+  lowConfidence: number;   // overall score < 50
+  withDeadline: number;
+  withActions: number;
+}
 
 // Display helpers
 export interface CountdownInfo {

@@ -2,7 +2,7 @@
 
 **Project:** Deadline Guardian AI  
 **Category:** Costume Contest  
-**Verified:** 2025-06-01 (Phase 3B final verification)
+**Verified:** 2026-12-04 (Phase 4B local recovery)
 
 ---
 
@@ -16,10 +16,10 @@
 | Kiro steering file | ✅ | `.kiro/steering/project.md` — enforces code conventions |
 | Spec-driven development | ✅ | Specs created before first line of app code |
 | Incremental implementation | ✅ | 6 phases: types → utils → hooks → components → integration → tests |
-| Automated tests | ✅ | 67 tests, 5 files, Vitest 3.2.7 — all pass |
+| Automated tests | ✅ | 95 tests across 8 files, including the original 79 and 16 new cases |
 | README.md | ✅ | Complete with features, setup, tech stack, security |
 | MIT LICENSE | ✅ | `LICENSE` file present |
-| Kiro usage documented | ✅ | `KIRO_USAGE.md` with actual session ID, files, results |
+| Development attribution | ✅ | Historical [Kiro usage](./KIRO_USAGE.md) and [Codex recovery](./CODEX_RECOVERY.md) |
 | No fabricated results | ✅ | All test/build output recorded from actual runs |
 | No real Gmail/email access | ✅ | Parsing is text-only, no OAuth, no credentials |
 | No credential storage | ✅ | LocalStorage only, no secrets anywhere |
@@ -32,7 +32,7 @@
 | Feature | Status | Notes |
 |---------|--------|-------|
 | Opportunity dashboard with countdown timers | ✅ | Live `useCountdown` hook, updates every minute |
-| Import pasted email text | ✅ | `EmailImportModal` with parse → preview → confirm flow |
+| Email Autopilot | ✅ | Bulk paste, plain-text file upload, confidence, duplicate exclusion, and selective import |
 | Extract dates, opportunities, required actions | ✅ | `emailParser.ts` + `dateExtractor.ts`, 8 date formats |
 | Priority classification: Critical/High/Medium/Low | ✅ | Auto-calculated from deadline; manual override available |
 | Job, internship, hackathon tracking | ✅ | 7 `OpportunityType` values including fellowship, scholarship |
@@ -47,8 +47,9 @@
 | Check | Status | Result |
 |-------|--------|--------|
 | TypeScript strict mode | ✅ | `tsc --noEmit` — 0 errors |
-| All tests pass | ✅ | 67/67, duration ~8s |
-| Production build | ✅ | `vite v4.5.14`, 52 modules, 196 kB JS + 24 kB CSS |
+| All tests pass | ✅ | 95/95, 8 files |
+| Production build | ✅ | Vite 4.5.14, 56 modules, 231.52 kB JS and 26.98 kB CSS |
+| Production browser smoke test | ✅ | Headless Edge verified scan, deduplication, import, and persistence after reload |
 | Production vulnerabilities | ✅ | `npm audit --omit=dev` — **0 vulnerabilities** |
 | Dev vulnerabilities | ⚠️ | 9 findings (all dev-only), documented in README.md |
 | LocalStorage persistence | ✅ | Versioned save/load, corruption handling, export |
@@ -66,13 +67,14 @@
 | `.kiro/specs/design.md` | ✅ |
 | `.kiro/specs/tasks.md` | ✅ |
 | `.kiro/steering/project.md` | ✅ |
-| `src/` — 20 source files | ✅ |
-| `tests/` — 5 test files | ✅ |
+| `src/` | ✅ |
+| `tests/` — 8 test suites | ✅ |
 | `dist/` — built app | ✅ |
 | `package-lock.json` (lockfileVersion 3) | ✅ |
 | `README.md` | ✅ |
 | `LICENSE` (MIT) | ✅ |
 | `KIRO_USAGE.md` | ✅ |
+| `CODEX_RECOVERY.md` | ✅ |
 | `SUBMISSION_CHECKLIST.md` | ✅ |
 
 ---
@@ -85,7 +87,7 @@
 
 3. **Vite version pinned to 4** — Required because Vite 6+ uses Rollup 4's pre-compiled `.node` binary, blocked by this machine's Windows Application Control policy. No impact on correctness or functionality.
 
-4. **No browser console verification** — Agent cannot open a browser. Human verification step required: open `http://127.0.0.1:4173` after starting preview and check DevTools console.
+4. **Plain-text email scope** — Paste the readable body for multipart, encoded, and HTML-only messages. Deduplication is heuristic.
 
 ---
 
@@ -120,4 +122,4 @@ npm run build
 
 ---
 
-*Checklist verified by Kiro — session sess_6228c842-4e96-474a-a1fd-b4a6ef1d62c5*
+*Historical Kiro results remain in KIRO_USAGE.md. Phase 4B verification is recorded in CODEX_RECOVERY.md.*
