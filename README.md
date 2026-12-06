@@ -2,6 +2,8 @@
 
 ## Try it as a judge
 
+[Watch the project demonstration](https://youtu.be/aro1NR78UQQ)
+
 The public build is available on GitHub Pages. [Launch Deadline Guardian AI](https://finovaxinspiring.github.io/Deadline-Guardian-AI/)
 
 Use Node.js 24 and npm. From the repository root, run `npm ci` and `npm run dev`, then open the loopback URL printed by Vite. The app opens with example opportunities. Use a fresh browser profile or private window for a repeatable demo.
@@ -14,7 +16,7 @@ For a production preview, run `npm run build` followed by `npm run preview -- --
 
 A Halloween-themed opportunity and deadline management application built for **Kiroween 2026 — Costume Contest**.
 
-Track jobs, internships, hackathons, and competitions. Import from pasted email text. Never miss a deadline again.
+Track jobs, internships, hackathons, and competitions. Import from pasted email text. Stay organized and reduce the risk of missing important deadlines.
 
 ---
 
@@ -104,7 +106,7 @@ Each scan supports up to 100 messages and 250,000 characters. Files may be up to
 |------------|---------|---------|
 | React | 18 | UI framework |
 | TypeScript | 5 | Type safety |
-| Vite | 6 | Build tool and dev server |
+| Vite | 4.5.14 | Build tool and dev server |
 | Tailwind CSS | 3 | Utility-first styling |
 | Vitest | 3 | Unit testing |
 | @testing-library/react | 16 | Component testing |
@@ -178,7 +180,7 @@ npm test
 
 ### Known Development Dependency Vulnerabilities
 
-`npm audit --omit=dev` reports **0 production vulnerabilities**. The built and served application is not affected.
+`npm audit --omit=dev` reports **0 production vulnerabilities**. This audit covers production dependencies only and does not guarantee the absence of security issues.
 
 `npm audit` (all deps) reports 9 findings, all in dev-only test tooling:
 
